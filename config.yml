@@ -1,0 +1,263 @@
+# =====================================================================
+#  RaizenLevel config        (after editing use: /raizenlevel reload)
+#  All texts use MiniMessage: <red> <green> <gold> <bold> <gradient:#ff0000:#00ff00>...</gradient>
+#  Placeholders you can use in texts: %player% %level% %name% %prefix%
+# =====================================================================
+
+# true  = players level up by themselves the moment they meet the requirements.
+# false = players must click the next level in /levels.
+auto-level-up: true
+
+playtime:
+  # Worlds where playtime does NOT count (for example your AFK zone world).
+  ignored-worlds: []
+
+leaderboard:
+  sort: LEVEL        # LEVEL, VOTES or PLAYTIME
+
+# ---------------------------------------------------------------------
+#  CRITERIA = the things that are counted. Use their id in a level's "requirements".
+#  type:  VOTES           votes received through Votifier
+#         PLAYTIME_HOURS  hours played (counted by this plugin)
+#         STATISTIC       any simple Minecraft statistic (PLAYER_KILLS, MOB_KILLS, DEATHS, JUMP ...)
+#         PLACEHOLDER     any PlaceholderAPI placeholder that gives a number
+#  slot:  place in the /levels menu (36-44 is the bottom row), -1 = do not show.
+#  A criterion is only shown in the menu if some level really uses it.
+# ---------------------------------------------------------------------
+criteria:
+  votes:
+    type: VOTES
+    display: "Votes"
+    icon: PAPER
+    slot: 38
+    lore:
+      - "<gray>Vote for the server every day"
+      - "<gray>to level up faster!"
+  playtime:
+    type: PLAYTIME_HOURS
+    display: "Playtime"
+    suffix: "h"
+    icon: CLOCK
+    slot: 39
+  kills:
+    type: STATISTIC
+    statistic: PLAYER_KILLS
+    display: "Player Kills"
+    icon: DIAMOND_SWORD
+    slot: 40
+  # Example: any placeholder (needs PlaceholderAPI)
+  # money:
+  #   type: PLACEHOLDER
+  #   placeholder: "%vault_eco_balance%"
+  #   display: "Balance"
+  #   suffix: "$"
+  #   icon: GOLD_INGOT
+  #   slot: 41
+
+# ---------------------------------------------------------------------
+#  LEVELS. Keys 1, 2, 3 ... are the order. Add or remove levels freely.
+#  requirements: criteria id: amount.  Delete a line to remove it, change the number to change it.
+#                To add kills to a level just add   kills: 5   under its requirements.
+#  rewards.commands: run from console when the level is reached (%player% works).
+#  rewards.description: lines shown in the menu.
+#  Tip: to also change a LuckPerms group add a command like:  lp user %player% parent set warlord
+# ---------------------------------------------------------------------
+levels:
+  1:
+    name: "Wanderer"
+    prefix: "<gray>[Wanderer]"
+    icon: LEATHER_BOOTS
+    requirements: {}
+    rewards:
+      commands: []
+      description:
+        - "<gray>Welcome to Raizen SMP"
+  2:
+    name: "Adventurer"
+    prefix: "<green>[Adventurer]"
+    icon: COMPASS
+    requirements:
+      votes: 5
+      playtime: 2
+    rewards:
+      commands:
+        - "eco give %player% 5000"
+      description:
+        - "<green>$5,000 Balance"
+  3:
+    name: "Pathfinder"
+    prefix: "<aqua>[Pathfinder]"
+    icon: FILLED_MAP
+    requirements:
+      votes: 10
+      playtime: 5
+    rewards:
+      commands:
+        - "eco give %player% 10000"
+      description:
+        - "<green>$10,000 Balance"
+  4:
+    name: "Raider"
+    prefix: "<blue>[Raider]"
+    icon: IRON_AXE
+    requirements:
+      votes: 15
+      playtime: 10
+    rewards:
+      commands:
+        - "eco give %player% 20000"
+      description:
+        - "<green>$20,000 Balance"
+  5:
+    name: "Guardian"
+    prefix: "<dark_aqua>[Guardian]"
+    icon: SHIELD
+    requirements:
+      votes: 20
+      playtime: 20
+    rewards:
+      commands:
+        - "eco give %player% 35000"
+      description:
+        - "<green>$35,000 Balance"
+  6:
+    name: "Warlord"
+    prefix: "<light_purple>[Warlord]"
+    icon: DIAMOND_CHESTPLATE
+    requirements:
+      votes: 25
+      playtime: 35
+    rewards:
+      commands:
+        - "eco give %player% 50000"
+      description:
+        - "<green>$50,000 Balance"
+  7:
+    name: "Champion"
+    prefix: "<gold>[Champion]"
+    icon: GOLDEN_APPLE
+    requirements:
+      votes: 30
+      playtime: 50
+    rewards:
+      commands:
+        - "eco give %player% 75000"
+      description:
+        - "<green>$75,000 Balance"
+  8:
+    name: "Overlord"
+    prefix: "<red>[Overlord]"
+    icon: NETHERITE_HELMET
+    requirements:
+      votes: 35
+      playtime: 75
+    rewards:
+      commands:
+        - "eco give %player% 100000"
+      description:
+        - "<green>$100,000 Balance"
+  9:
+    name: "Legend"
+    prefix: "<dark_red>[Legend]"
+    icon: TOTEM_OF_UNDYING
+    requirements:
+      votes: 40
+      playtime: 100
+    rewards:
+      commands:
+        - "eco give %player% 150000"
+      description:
+        - "<green>$150,000 Balance"
+  10:
+    name: "Raizen"
+    prefix: "<gradient:#ff3b3b:#00ff6a>[Raizen]</gradient>"
+    icon: NETHER_STAR
+    requirements:
+      votes: 45
+      playtime: 150
+    rewards:
+      commands:
+        - "eco give %player% 250000"
+      description:
+        - "<green>$250,000 Balance"
+
+# ---------------------------------------------------------------------
+#  Level up effects
+# ---------------------------------------------------------------------
+level-up:
+  title:
+    enabled: true
+    title: "<gradient:#ff3b3b:#ffb300><bold>LEVEL UP!</bold></gradient>"
+    subtitle: "<gray>You are now %prefix% <white>%name%"
+  broadcast:
+    enabled: true
+    message: "<dark_gray>[<gradient:#ff3b3b:#ffb300>RAIZEN</gradient><dark_gray>] <white>%player% <gray>reached level <green>%level% <gray>(%prefix%<gray>)"
+
+# Sound names (vanilla names). Empty = no sound.
+sounds:
+  level-up: "entity.player.levelup"
+  click: "ui.button.click"
+  deny: "entity.villager.no"
+
+# ---------------------------------------------------------------------
+#  Menu
+# ---------------------------------------------------------------------
+gui:
+  title: "<gradient:#ff3b3b:#ffb300><bold>RAIZEN SMP</bold></gradient> <gradient:#00e676:#00b0ff><bold>LEVELS</bold></gradient>"
+  top-title: "<gradient:#ff3b3b:#ffb300><bold>RAIZEN SMP</bold></gradient> <gold>LEADERBOARD"
+  filler: BLACK_STAINED_GLASS_PANE
+  # Slots where levels 1,2,3... are placed (inside the border).
+  level-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  leaderboard-slot: 49
+  leaderboard-icon: GOLDEN_HELMET
+  leaderboard-lore:
+    - ""
+    - "<gray>See the top players of"
+    - "<gray>Raizen SMP."
+    - ""
+    - "<yellow><bold>CLICK <white>» Open leaderboard"
+  top-lore:
+    - ""
+    - " <dark_gray>▪ <gray>Level: <white>%level% <dark_gray>(%prefix%<dark_gray>)"
+    - " <dark_gray>▪ <gray>Votes: <white>%votes%"
+    - " <dark_gray>▪ <gray>Playtime: <white>%playtime%h"
+  text:
+    level-title: "<gradient:#ffb300:#ff3b3b>Level %number%</gradient> <dark_gray>» <white>%name%"
+    prefix-line: " <dark_gray>▪ <gray>Prefix: %prefix%"
+    requirements-header: "<yellow><bold>REQUIREMENTS"
+    req-met: " <green>✔ <gray>%display%: <white>%current% / %need%"
+    req-missing: " <red>✘ <gray>%display%: <white>%current% / %need%"
+    rewards-header: "<gold><bold>REWARDS"
+    status-unlocked: "<green><bold>UNLOCKED"
+    status-current: "<aqua><bold>YOUR CURRENT LEVEL"
+    status-next-ready: "<green><bold>CLICK <white>» Level up now!"
+    status-next-locked: "<red><bold>LOCKED <dark_gray>» <gray>Click to see what is missing."
+    status-later: "<red><bold>LOCKED <dark_gray>» <gray>Reach the previous level first."
+    profile-name: "<gold><bold>%player%"
+    profile-level: " <dark_gray>▪ <gray>Level %number%: <white>%name% <dark_gray>(%prefix%<dark_gray>)"
+    profile-next: " <dark_gray>▪ <gray>Next level: <white>%name% <dark_gray>(Level %number%)"
+    profile-max: " <gold>★ You reached the highest level!"
+    profile-progress: " <dark_gray>▪ <gray>Progress: %bar%"
+    stat-name: "<yellow><bold>%display%"
+    stat-current: " <dark_gray>▪ <gray>You have: <white>%current%"
+    stat-next: " <dark_gray>▪ <gray>%name% needs: <white>%need%"
+    leaderboard-name: "<gold><bold>LEADERBOARD"
+    top-name: "<gold>#%rank% <white>%player%"
+    prev-name: "<yellow>« Previous page"
+    next-name: "<yellow>Next page »"
+    back-name: "<red>Back to levels"
+    page-line: "<gray>Page %page% / %pages%"
+
+# ---------------------------------------------------------------------
+#  Chat messages
+# ---------------------------------------------------------------------
+messages:
+  level-up: "<dark_gray>[<gradient:#ff3b3b:#ffb300>RAIZEN</gradient><dark_gray>] <green>You reached level <white>%level% <dark_gray>(%prefix%<dark_gray>) <gray>%name%!"
+  vote-counted: "<dark_gray>[<gradient:#ff3b3b:#ffb300>RAIZEN</gradient><dark_gray>] <gray>Thanks for voting! Total votes: <green>%votes%"
+  missing-header: "<dark_gray>[<gradient:#ff3b3b:#ffb300>RAIZEN</gradient><dark_gray>] <red>You still need this for <white>%name%<red>:"
+  missing-line: " <red>✘ <gray>%display%: <white>%current% / %need%"
+  no-permission: "<red>You do not have permission."
+  usage: "<red>Usage: /raizenlevel <reload|info|setlevel|addvotes|setvotes> [player] [number]"
+  reloaded: "<green>RaizenLevel config reloaded."
+  unknown-player: "<red>Player %player% has no level data yet (they must join once)."
+  done: "<green>Updated %player%."
