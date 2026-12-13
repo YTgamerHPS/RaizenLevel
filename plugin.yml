@@ -1,0 +1,25 @@
+name: RaizenLevel
+version: 1.0.0
+main: dev.ytgamerhps.raizenlevel.RaizenLevel
+api-version: '1.21'
+author: YTgamerHPS
+description: Level system for Raizen SMP. Levels unlock with votes, playtime and any criteria you add.
+softdepend: [Votifier, NuVotifier, PlaceholderAPI, LuckPerms, Vault]
+commands:
+  levels:
+    description: Open the Raizen level menu
+    usage: /levels [top]
+    aliases: [rlevel]
+    permission: raizenlevel.use
+  raizenlevel:
+    description: Admin commands
+    usage: /raizenlevel <reload|info|setlevel|addvotes|setvotes>
+    aliases: [rzl]
+    permission: raizenlevel.admin
+permissions:
+  raizenlevel.use:
+    description: Use /levels
+    default: true
+  raizenlevel.admin:
+    description: Use /raizenlevel
+    default: op
